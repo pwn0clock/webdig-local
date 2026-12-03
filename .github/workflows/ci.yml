@@ -9,6 +9,7 @@ jobs:
   python:
     runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python-version: ['3.11', '3.13']
     steps:
@@ -20,5 +21,19 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install '.[browser,tables,dev]' build
       - run: python -m playwright install --with-deps chromium
-      - run: python -m pytest -q -ra
+      - name: Run tests with Playwright Chromium
+        env:
+          # The browser tests render synthetic pages served on loopback.
+          WEBDIG_TEST_BROWSER_ARGS: '["--no-sandbox"]'
+        run: |
+          WEBDIG_TEST_BROWSER="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          with sync_playwright() as playwright:
+              print(playwright.chromium.executable_path)
+          PY
+          )"
+          test -x "$WEBDIG_TEST_BROWSER"
+          export WEBDIG_TEST_BROWSER
+          python -m pytest -q -ra
       - run: python -m build
