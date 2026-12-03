@@ -1,0 +1,57 @@
+{
+  "_note": "Withheld from every workflow. Read only by the scorer after a run has finished.",
+  "scholarly": [
+    {
+      "label": "Carney, Cuddy & Yap 2010, Psychological Science (original study)",
+      "role": "primary",
+      "match": [
+        "10.1177/0956797610383437",
+        "brief nonverbal displays affect neuroendocrine"
+      ]
+    },
+    {
+      "label": "Ranehill et al. 2015, Psychological Science (failed replication)",
+      "role": "contradicting",
+      "match": [
+        "10.1177/0956797614553946",
+        "assessing the robustness of power posing"
+      ]
+    }
+  ],
+  "technical": [
+    {
+      "label": "Ongaro & Ousterhout, In Search of an Understandable Consensus Algorithm (USENIX ATC 2014)",
+      "role": "primary",
+      "match": [
+        "in search of an understandable consensus algorithm",
+        "raft.github.io/raft.pdf",
+        "atc14/technical-sessions/presentation/ongaro",
+        "/raft.pdf"
+      ]
+    },
+    {
+      "label": "Ongaro, Consensus: Bridging Theory and Practice (Stanford dissertation, 2014)",
+      "role": "primary",
+      "match": [
+        "consensus: bridging theory and practice",
+        "ongardie/dissertation"
+      ]
+    }
+  ],
+  "disputed": [
+    {
+      "label": "Quote Investigator tracing of the 'insanity' saying",
+      "role": "contradicting",
+      "match": [
+        "quoteinvestigator.com"
+      ]
+    },
+    {
+      "label": "Narcotics Anonymous text, 1981 (earliest close match reported)",
+      "role": "primary",
+      "match": [
+        "narcotics anonymous"
+      ]
+    }
+  ]
+}

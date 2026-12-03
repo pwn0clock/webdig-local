@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+python=${WEBDIG_PYTHON:-"$root/.venv/bin/python"}
+if [ ! -x "$python" ]; then
+    printf 'Run %s/setup to install Webdig.\n' "$root" >&2
+    exit 1
+fi
+if [ -z "${WEBDIG_CONFIG:-}" ] && [ ! -f "${WEBDIG_HOME:-$HOME/.webdig}/config.toml" ]; then
+    export WEBDIG_CONFIG="$root/local.toml"
+fi
+export PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}"
+exec "$python" -m webdig.cli "$@"

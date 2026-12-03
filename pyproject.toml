@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webdig"
+version = "0.4.0"
+description = "Local, model-agnostic web research: discovery, retrieval, extraction, evidence briefs. No search API keys."
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "webdig/tessdata/LICENSE"]
+dependencies = ["requests>=2.31", "beautifulsoup4>=4.12", "lxml>=5", "pypdfium2>=4.30"]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.45"]
+tor = ["PySocks>=1.7.1"]
+tables = ["pdfplumber>=0.11"]
+dev = ["pytest>=8", "mcp>=1.2"]
+
+[project.scripts]
+webdig = "webdig.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["webdig*"]
+
+[tool.setuptools.package-data]
+webdig = ["bench_data/*.json", "tessdata/eng.traineddata", "tessdata/LICENSE"]

@@ -1,0 +1,5 @@
+[
+  {"id": "scholarly", "question": "Does holding a power pose raise testosterone and increase risk tolerance?"},
+  {"id": "technical", "question": "What election timeout range does the Raft consensus algorithm recommend, and why are the timeouts randomized?"},
+  {"id": "disputed", "question": "Did Einstein define insanity as doing the same thing over and over and expecting different results?"}
+]

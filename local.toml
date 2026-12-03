@@ -1,0 +1,18 @@
+# Example configuration. Set WEBDIG_CONFIG to this file or copy it into your data directory.
+
+[model]
+kind = "none"
+# For an OpenAI-compatible local model, set kind to "openai_compat" and fill in both fields.
+# base_url = "http://127.0.0.1:11434/v1"
+# model = "your-local-model"
+
+[android]
+enabled = false
+
+[browser]
+headless = true
+sandbox = true
+
+# For a local SearXNG instance, enable its JSON output and set a loopback URL.
+# [discovery]
+# searxng_url = "http://127.0.0.1:8080"
